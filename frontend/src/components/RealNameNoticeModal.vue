@@ -12,7 +12,7 @@
  * - 两个站点的控制台地址直接硬链（国内 / 国际），文案全部走 i18n（22 语言）。
  */
 import { onMounted, ref } from 'vue'
-import { t } from '@/i18n'
+import { t, useI18n } from '@/i18n'
 import { useModalA11y } from '@/composables/useModalA11y'
 import { REAL_NAME_NOTICE_ID, dismissNotice, isNoticeDismissed } from '@/utils/notice'
 
@@ -21,6 +21,7 @@ const CN_CONSOLE = 'https://platform.agnes-ai.cn'
 /** 国际站控制台（不受影响，仅作对照参考） */
 const GLOBAL_CONSOLE = 'https://platform.agnes-ai.com'
 
+const { lang } = useI18n()
 const visible = ref(false)
 const { containerRef } = useModalA11y(visible, close)
 
@@ -31,8 +32,8 @@ function close() {
 }
 
 onMounted(() => {
-  // 首次挂载后再置 true，让 useModalA11y 的 watch 正常接管焦点与 ESC
-  if (!isNoticeDismissed(REAL_NAME_NOTICE_ID)) visible.value = true
+  // Only show the China-site real-name notice when using Chinese UI
+  if (lang.value === 'zh' && !isNoticeDismissed(REAL_NAME_NOTICE_ID)) visible.value = true
 })
 </script>
 

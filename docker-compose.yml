@@ -16,9 +16,9 @@
 
 services:
   agnes:
-    # GHCR 与 Docker Hub 二选一：
-    #   image: ghcr.io/lcy362/free-short-video:8.3.11
-    image: ghcr.io/lcy362/free-short-video:8.3.11
+    # Build from this repository (includes English-first UI and all workflows)
+    build: .
+    image: agnes-video-generator:local
     container_name: agnes-video
     ports:
       - "8765:8765"

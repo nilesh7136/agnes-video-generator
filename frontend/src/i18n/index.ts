@@ -35,20 +35,20 @@ const RTL_LANGS = ['ar', 'fa', 'ur']
 // 已加载的语言数据（zh/en 预载；其余按需加载后填入，响应式触发 UI 更新）
 const langData = reactive<Record<string, Record<string, string>>>({ zh, en })
 
-const currentLang = ref('zh')
+const currentLang = ref('en')
 
 function initLang(): string {
   try {
-    return localStorage.getItem('lang') || 'zh'
+    return localStorage.getItem('lang') || 'en'
   } catch {
-    return 'zh'
+    return 'en'
   }
 }
 
 export function t(key: string): string {
   const lang = currentLang.value
   const data = langData[lang]
-  const val = (data && data[key]) ?? (langData['zh'] && langData['zh'][key]) ?? key
+  const val = (data && data[key]) ?? (langData['en'] && langData['en'][key]) ?? (langData['zh'] && langData['zh'][key]) ?? key
   return val
 }
 
@@ -64,7 +64,7 @@ export function tf(key: string, params?: Record<string, string | number>): strin
 }
 
 export function applyLanguage(lang: string) {
-  currentLang.value = lang || 'zh'
+  currentLang.value = lang || 'en'
   try {
     localStorage.setItem('lang', currentLang.value)
   } catch {

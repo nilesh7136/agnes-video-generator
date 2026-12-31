@@ -1,0 +1,3 @@
+{
+  "install": "command -v ffmpeg >/dev/null 2>&1 || (sudo DEBIAN_FRONTEND=noninteractive apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq ffmpeg); [ -d .venv ] || python3 -m venv .venv; .venv/bin/pip install --upgrade pip -q && .venv/bin/pip install -q --no-input -r requirements.txt -r requirements-dev.txt"
+}
